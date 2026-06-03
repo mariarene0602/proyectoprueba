@@ -10,13 +10,16 @@ class NotificacionService {
     return _firestore
         .collection('NOTIFICACIONES')
         .where('clienteId', isEqualTo: clienteId)
-        .orderBy('fechaCreacion', descending: true)
-        .limit(50)
         .snapshots()
         .map((snapshot) {
-      return snapshot.docs
+      final list = snapshot.docs
           .map((doc) => NotificacionModel.fromMap(doc.data(), doc.id))
           .toList();
+      list.sort((a, b) => b.fechaCreacion.compareTo(a.fechaCreacion));
+      if (list.length > 50) {
+        return list.sublist(0, 50);
+      }
+      return list;
     });
   }
 

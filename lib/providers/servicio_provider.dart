@@ -37,4 +37,34 @@ class ServicioProvider with ChangeNotifier {
       notifyListeners();
     });
   }
+
+  Future<void> addServicio(ServicioModel servicio) async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      await _servicioService.addServicio(servicio);
+    } catch (e) {
+      debugPrint('Error adding service: $e');
+    }
+    _isLoading = false;
+    notifyListeners();
+  }
+
+  void loadAllServiciosAdmin() {
+    _isLoading = true;
+    notifyListeners();
+    _servicioService.getAllServiciosAdmin().listen((servicios) {
+      _servicios = servicios;
+      _isLoading = false;
+      notifyListeners();
+    });
+  }
+
+  Future<void> updateServicio(String id, Map<String, dynamic> data) async {
+    await _servicioService.updateServicio(id, data);
+  }
+
+  Future<void> deleteServicio(String id) async {
+    await _servicioService.deleteServicio(id);
+  }
 }

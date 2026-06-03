@@ -26,4 +26,31 @@ class EntrenadorService {
     }
     return null;
   }
+
+  // Agregar entrenador
+  Future<void> addEntrenador(EntrenadorModel entrenador) async {
+    await _firestore.collection('ENTRENADORES').add(entrenador.toMap());
+  }
+
+  // Obtener todos los entrenadores (para admin)
+  Stream<List<EntrenadorModel>> getAllEntrenadoresAdmin() {
+    return _firestore
+        .collection('ENTRENADORES')
+        .snapshots()
+        .map((snapshot) {
+      return snapshot.docs
+          .map((doc) => EntrenadorModel.fromMap(doc.data(), doc.id))
+          .toList();
+    });
+  }
+
+  // Actualizar entrenador
+  Future<void> updateEntrenador(String id, Map<String, dynamic> data) async {
+    await _firestore.collection('ENTRENADORES').doc(id).update(data);
+  }
+
+  // Eliminar entrenador
+  Future<void> deleteEntrenador(String id) async {
+    await _firestore.collection('ENTRENADORES').doc(id).delete();
+  }
 }

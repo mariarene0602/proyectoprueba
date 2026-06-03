@@ -24,4 +24,34 @@ class EntrenadorProvider with ChangeNotifier {
   Future<EntrenadorModel?> getEntrenador(String id) async {
     return await _entrenadorService.getEntrenador(id);
   }
+
+  Future<void> addEntrenador(EntrenadorModel entrenador) async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      await _entrenadorService.addEntrenador(entrenador);
+    } catch (e) {
+      debugPrint('Error adding trainer: $e');
+    }
+    _isLoading = false;
+    notifyListeners();
+  }
+
+  void loadAllEntrenadoresAdmin() {
+    _isLoading = true;
+    notifyListeners();
+    _entrenadorService.getAllEntrenadoresAdmin().listen((entrenadores) {
+      _entrenadores = entrenadores;
+      _isLoading = false;
+      notifyListeners();
+    });
+  }
+
+  Future<void> updateEntrenador(String id, Map<String, dynamic> data) async {
+    await _entrenadorService.updateEntrenador(id, data);
+  }
+
+  Future<void> deleteEntrenador(String id) async {
+    await _entrenadorService.deleteEntrenador(id);
+  }
 }

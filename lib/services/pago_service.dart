@@ -15,12 +15,13 @@ class PagoService {
     return _firestore
         .collection('PAGOS')
         .where('clienteId', isEqualTo: clienteId)
-        .orderBy('fechaPago', descending: true)
         .snapshots()
         .map((snapshot) {
-      return snapshot.docs
+      final list = snapshot.docs
           .map((doc) => PagoModel.fromMap(doc.data(), doc.id))
           .toList();
+      list.sort((a, b) => b.fechaPago.compareTo(a.fechaPago));
+      return list;
     });
   }
 }

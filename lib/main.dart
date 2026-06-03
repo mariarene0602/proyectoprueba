@@ -11,6 +11,11 @@ import 'providers/entrenador_provider.dart';
 import 'providers/servicio_provider.dart';
 import 'providers/reservacion_provider.dart';
 import 'providers/notificacion_provider.dart';
+import 'providers/sesion_provider.dart';
+import 'providers/progreso_provider.dart';
+import 'providers/review_provider.dart';
+import 'providers/paquete_provider.dart';
+import 'providers/promocion_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/home_screen.dart';
@@ -29,9 +34,44 @@ import 'screens/admin_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    debugPrint('Firebase initialization error: $e');
+    // Still run the app – show an error banner instead of black screen
+    runApp(MaterialApp(
+      home: Scaffold(
+        backgroundColor: Colors.white,
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.error_outline, size: 64, color: Colors.red),
+                const SizedBox(height: 16),
+                const Text(
+                  'Error al iniciar Firebase',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  e.toString(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 14, color: Colors.grey),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ));
+    return;
+  }
+
   runApp(const MyApp());
 }
 
@@ -49,6 +89,11 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ServicioProvider()),
         ChangeNotifierProvider(create: (_) => ReservacionProvider()),
         ChangeNotifierProvider(create: (_) => NotificacionProvider()),
+        ChangeNotifierProvider(create: (_) => SesionProvider()),
+        ChangeNotifierProvider(create: (_) => ProgresoProvider()),
+        ChangeNotifierProvider(create: (_) => ReviewProvider()),
+        ChangeNotifierProvider(create: (_) => PaqueteProvider()),
+        ChangeNotifierProvider(create: (_) => PromocionProvider()),
       ],
       child: MaterialApp(
         title: 'Canis Academia',

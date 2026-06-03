@@ -32,4 +32,18 @@ class ReservacionProvider with ChangeNotifier {
   Future<void> updateEstado(String id, String estado) async {
     await _reservacionService.updateEstado(id, estado);
   }
+
+  void loadAllReservacionesAdmin() {
+    _isLoading = true;
+    notifyListeners();
+    _reservacionService.getAllReservacionesAdmin().listen((reservaciones) {
+      _reservaciones = reservaciones;
+      _isLoading = false;
+      notifyListeners();
+    });
+  }
+
+  Future<void> deleteReservacion(String id) async {
+    await _reservacionService.deleteReservacion(id);
+  }
 }

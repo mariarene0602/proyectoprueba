@@ -38,7 +38,7 @@ class AuthProvider with ChangeNotifier {
       _cliente = cliente;
       notifyListeners();
     } catch (e) {
-      print('Error al cargar datos del cliente: $e');
+      debugPrint('Error al cargar datos del cliente: $e');
     }
   }
 

@@ -46,7 +46,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Icon(
                         Icons.notifications_none,
                         size: 80,
-                        color: AppColors.azulMarino.withOpacity(0.3),
+                        color: AppColors.azulMarino.withValues(alpha: 0.3),
                       ),
                       const SizedBox(height: 16),
                       const Text(
@@ -68,7 +68,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     return Card(
                       color: notificacion.leida
                           ? AppColors.blanco
-                          : AppColors.azulMarino.withOpacity(0.05),
+                          : AppColors.azulMarino.withValues(alpha: 0.05),
                       child: ListTile(
                         leading: CircleAvatar(
                           backgroundColor: _getNotificationColor(
