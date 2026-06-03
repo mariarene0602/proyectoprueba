@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       drawer: Drawer(
-        child: Container(
+        child: Material(
           color: AppColors.azulMarino,
           child: ListView(
             padding: EdgeInsets.zero,
