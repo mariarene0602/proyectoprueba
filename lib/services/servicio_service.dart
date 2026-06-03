@@ -45,4 +45,31 @@ class ServicioService {
           .toList();
     });
   }
+
+  // Agregar servicio
+  Future<void> addServicio(ServicioModel servicio) async {
+    await _firestore.collection('SERVICIOS').add(servicio.toMap());
+  }
+
+  // Obtener todos los servicios (para admin)
+  Stream<List<ServicioModel>> getAllServiciosAdmin() {
+    return _firestore
+        .collection('SERVICIOS')
+        .snapshots()
+        .map((snapshot) {
+      return snapshot.docs
+          .map((doc) => ServicioModel.fromMap(doc.data(), doc.id))
+          .toList();
+    });
+  }
+
+  // Actualizar servicio
+  Future<void> updateServicio(String id, Map<String, dynamic> data) async {
+    await _firestore.collection('SERVICIOS').doc(id).update(data);
+  }
+
+  // Eliminar servicio
+  Future<void> deleteServicio(String id) async {
+    await _firestore.collection('SERVICIOS').doc(id).delete();
+  }
 }

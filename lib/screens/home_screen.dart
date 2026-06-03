@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       drawer: Drawer(
-        child: Container(
+        child: Material(
           color: AppColors.azulMarino,
           child: ListView(
             padding: EdgeInsets.zero,
@@ -226,7 +226,7 @@ class HomeScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.azulMarino.withOpacity(0.1),
+                        color: AppColors.azulMarino.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(
@@ -254,7 +254,7 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Icon(Icons.chevron_right, color: AppColors.dorado),
+                    const Icon(Icons.chevron_right, color: AppColors.dorado),
                   ],
                 ),
               ),
@@ -293,10 +293,10 @@ class HomeScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.blanco,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.azulMarino.withOpacity(0.2)),
+          border: Border.all(color: AppColors.azulMarino.withValues(alpha: 0.2)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.azulMarino.withOpacity(0.1),
+              color: AppColors.azulMarino.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),

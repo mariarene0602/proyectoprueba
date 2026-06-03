@@ -33,4 +33,21 @@ class MascotaService {
   Future<void> deleteMascota(String id) async {
     await _firestore.collection('MASCOTAS').doc(id).update({'activo': false});
   }
+
+  // Obtener todas las mascotas (para admin)
+  Stream<List<MascotaModel>> getAllMascotasAdmin() {
+    return _firestore
+        .collection('MASCOTAS')
+        .snapshots()
+        .map((snapshot) {
+      return snapshot.docs
+          .map((doc) => MascotaModel.fromMap(doc.data(), doc.id))
+          .toList();
+    });
+  }
+
+  // Eliminar mascota definitivamente
+  Future<void> hardDeleteMascota(String id) async {
+    await _firestore.collection('MASCOTAS').doc(id).delete();
+  }
 }

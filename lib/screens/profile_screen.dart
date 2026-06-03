@@ -74,9 +74,7 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: () {
-                        // TODO: Editar perfil
-                      },
+                      onPressed: () {},
                       icon: const Icon(Icons.edit),
                       label: const Text('Editar Perfil'),
                     ),

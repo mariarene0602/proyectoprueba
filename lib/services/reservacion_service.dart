@@ -18,12 +18,13 @@ class ReservacionService {
     return _firestore
         .collection('RESERVACIONES')
         .where('clienteId', isEqualTo: clienteId)
-        .orderBy('fechaReserva', descending: true)
         .snapshots()
         .map((snapshot) {
-      return snapshot.docs
+      final list = snapshot.docs
           .map((doc) => ReservacionModel.fromMap(doc.data(), doc.id))
           .toList();
+      list.sort((a, b) => b.fechaReserva.compareTo(a.fechaReserva));
+      return list;
     });
   }
 
@@ -39,5 +40,24 @@ class ReservacionService {
     await _firestore.collection('RESERVACIONES').doc(id).update({
       'estado': 'cancelada',
     });
+  }
+
+  // Obtener todas las reservaciones (para admin)
+  Stream<List<ReservacionModel>> getAllReservacionesAdmin() {
+    return _firestore
+        .collection('RESERVACIONES')
+        .snapshots()
+        .map((snapshot) {
+      final list = snapshot.docs
+          .map((doc) => ReservacionModel.fromMap(doc.data(), doc.id))
+          .toList();
+      list.sort((a, b) => b.fechaReserva.compareTo(a.fechaReserva));
+      return list;
+    });
+  }
+
+  // Eliminar reservación
+  Future<void> deleteReservacion(String id) async {
+    await _firestore.collection('RESERVACIONES').doc(id).delete();
   }
 }

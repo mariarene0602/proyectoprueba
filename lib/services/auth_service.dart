@@ -1,6 +1,7 @@
 // lib/services/auth_service.dart
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import '../models/cliente_model.dart';
 
 class AuthService {
@@ -81,7 +82,7 @@ class AuthService {
       }
       return null;
     } catch (e) {
-      print('Error al obtener cliente: $e');
+      debugPrint('Error al obtener cliente: $e');
       return null;
     }
   }

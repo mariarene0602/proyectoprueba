@@ -48,7 +48,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: AppColors.azulMarino.withOpacity(0.1),
+                                color: AppColors.azulMarino.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
@@ -101,7 +101,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                               return Chip(
                                 label: Text(item),
                                 backgroundColor:
-                                    AppColors.azulMarino.withOpacity(0.1),
+                                    AppColors.azulMarino.withValues(alpha: 0.1),
                                 labelStyle: const TextStyle(
                                     color: AppColors.azulMarino, fontSize: 12),
                               );

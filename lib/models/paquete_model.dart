@@ -1,5 +1,4 @@
 // lib/models/paquete_model.dart
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 class PaqueteModel {
   final String id;

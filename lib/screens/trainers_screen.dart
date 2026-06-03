@@ -16,7 +16,8 @@ class _TrainersScreenState extends State<TrainersScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<EntrenadorProvider>(context, listen: false).loadEntrenadores();
+      Provider.of<EntrenadorProvider>(context, listen: false)
+          .loadEntrenadores();
     });
   }
 
@@ -96,9 +97,7 @@ class _TrainersScreenState extends State<TrainersScreen> {
                           ),
                         ),
                         ElevatedButton(
-                          onPressed: () {
-                            // TODO: Ver perfil del entrenador
-                          },
+                          onPressed: () {},
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.dorado,
                             foregroundColor: AppColors.azulMarino,

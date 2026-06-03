@@ -50,7 +50,7 @@ class _DogsScreenState extends State<DogsScreen> {
                       Icon(
                         Icons.pets,
                         size: 80,
-                        color: AppColors.azulMarino.withOpacity(0.3),
+                        color: AppColors.azulMarino.withValues(alpha: 0.3),
                       ),
                       const SizedBox(height: 16),
                       const Text(
@@ -93,18 +93,19 @@ class _DogsScreenState extends State<DogsScreen> {
                             color: AppColors.azulMarino,
                           ),
                         ),
-                        subtitle: Text('${mascota.raza} • ${mascota.edad} años'),
+                        subtitle:
+                            Text('${mascota.raza} • ${mascota.edad} años'),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.edit, color: AppColors.dorado),
-                              onPressed: () {
-                                // TODO: Editar mascota
-                              },
+                              icon: const Icon(Icons.edit,
+                                  color: AppColors.dorado),
+                              onPressed: () {},
                             ),
                             IconButton(
-                              icon: const Icon(Icons.delete, color: AppColors.error),
+                              icon: const Icon(Icons.delete,
+                                  color: AppColors.error),
                               onPressed: () => _confirmDelete(context, mascota),
                             ),
                           ],
@@ -156,7 +157,8 @@ class _DogsScreenState extends State<DogsScreen> {
           ),
           ElevatedButton(
             onPressed: () async {
-              final authProvider = Provider.of<AuthProvider>(context, listen: false);
+              final authProvider =
+                  Provider.of<AuthProvider>(context, listen: false);
               final mascota = MascotaModel(
                 id: '',
                 nombre: nombreController.text,
